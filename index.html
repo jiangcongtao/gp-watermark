@@ -1188,15 +1188,51 @@
         /* Responsive - Small screens */
         @media (max-width: 768px) {
             body {
-                padding: var(--space-md);
+                padding: var(--space-sm);
             }
 
             header {
                 padding: var(--space-md);
+                flex-direction: column;
+                gap: var(--space-md);
+                align-items: center;
+            }
+
+            .header-left {
+                justify-content: center;
+                width: 100%;
+            }
+
+            header > div:last-child {
+                justify-content: center !important;
+                width: 100%;
             }
 
             h1 {
-                font-size: 1.25rem;
+                font-size: 1.125rem;
+            }
+
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 1.125rem;
+            }
+
+            .lang-toggle,
+            .theme-toggle,
+            .help-toggle {
+                padding: var(--space-sm) var(--space-md);
+                font-size: 0.8125rem;
+            }
+
+            .theme-toggle svg {
+                width: 16px;
+                height: 16px;
+            }
+
+            .help-toggle svg {
+                width: 24px;
+                height: 24px;
             }
 
             .main {
