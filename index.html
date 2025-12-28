@@ -956,6 +956,72 @@
             margin-top: var(--space-md);
         }
 
+        /* Preset Manager */
+        .preset-manager {
+            margin-bottom: var(--space-lg);
+            padding: var(--space-md);
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+        }
+
+        .preset-select-group {
+            margin-bottom: var(--space-md);
+        }
+
+        .preset-select-group label {
+            display: block;
+            margin-bottom: var(--space-sm);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .preset-select-group select {
+            width: 100%;
+            padding: var(--space-sm) var(--space-md);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 0.9375rem;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .preset-select-group select:hover {
+            border-color: var(--border-hover);
+        }
+
+        .preset-select-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-light);
+        }
+
+        .preset-actions {
+            display: flex;
+            gap: var(--space-sm);
+            flex-wrap: wrap;
+        }
+
+        .preset-actions .btn {
+            flex: 1;
+            min-width: 0;
+            padding: var(--space-sm) var(--space-md);
+            font-size: 0.875rem;
+        }
+
+        .preset-actions .btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .preset-actions .btn span {
+            white-space: nowrap;
+        }
+
         /* Navigation Buttons */
         .nav-buttons {
             display: flex;
@@ -1159,6 +1225,18 @@
 
             .upload-area {
                 padding: var(--space-lg);
+            }
+
+            .preset-manager {
+                padding: var(--space-sm);
+            }
+
+            .preset-actions {
+                flex-direction: column;
+            }
+
+            .preset-actions .btn {
+                width: 100%;
             }
         }
 
@@ -1551,6 +1629,48 @@
 
                 <p class="section-title" id="section-title">Watermark Settings</p>
 
+                <!-- Preset Manager -->
+                <div class="preset-manager">
+                    <div class="preset-select-group">
+                        <label for="preset-select" id="label-preset-select">Preset</label>
+                        <select id="preset-select">
+                            <option value="" id="preset-none">-- Select Preset --</option>
+                        </select>
+                    </div>
+                    <div class="preset-actions">
+                        <button type="button" class="btn btn-sm btn-primary" id="preset-load-btn" title="Load Preset">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            <span id="btn-preset-load">Load</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" id="preset-save-btn" title="Save as Preset">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/>
+                                <polyline points="17 21 17 13 7 13 7 21"/>
+                                <polyline points="7 3 7 8 15 8"/>
+                            </svg>
+                            <span id="btn-preset-save">Save</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-primary" id="preset-rename-btn" title="Rename Preset" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                            </svg>
+                            <span id="btn-preset-rename">Rename</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-danger" id="preset-delete-btn" title="Delete Preset" disabled>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"/>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                            <span id="btn-preset-delete">Delete</span>
+                        </button>
+                    </div>
+                </div>
+
                 <div class="control-group">
                     <label for="text" id="label-text">Watermark Text</label>
                     <input type="text" id="text" value="© My Watermark" placeholder="">
@@ -1852,6 +1972,9 @@
                     </div>
                     <div class="help-section-content" id="help-watermark-content">
                         <ul>
+                            <li>预设管理：保存、加载、重命名和删除水印设置预设</li>
+                            <li>内置预设：提供3个默认预设（经典水印、居中版权、平铺水印）</li>
+                            <li>自定义预设：最多可保存50个自定义预设</li>
                             <li>自定义水印文本内容</li>
                             <li>选择字体、大小和颜色</li>
                             <li>调整透明度和旋转角度</li>
@@ -1957,13 +2080,33 @@
                 helpUploadTitle: '图片上传',
                 helpUploadContent: '<ul><li>点击上传区域选择图片文件</li><li>支持拖拽图片文件到上传区域</li><li>支持同时上传多张图片</li><li>支持格式：JPG、PNG、WebP、GIF</li></ul>',
                 helpWatermarkTitle: '水印设置',
-                helpWatermarkContent: '<ul><li>自定义水印文本内容</li><li>选择字体、大小和颜色</li><li>支持单一颜色和渐变色两种模式</li><li>渐变色支持线性和径向两种类型</li><li>线性渐变支持水平、垂直、对角线方向及自定义角度</li><li>调整透明度和旋转角度</li><li>选择水印位置（居中、四角）</li><li>支持平铺水印模式，可设置间距</li></ul>',
+                helpWatermarkContent: '<ul><li>预设管理：保存、加载、重命名和删除水印设置预设</li><li>内置预设：提供3个默认预设（经典水印、居中版权、平铺水印）</li><li>自定义预设：最多可保存50个自定义预设</li><li>自定义水印文本内容</li><li>选择字体、大小和颜色</li><li>支持单一颜色和渐变色两种模式</li><li>渐变色支持线性和径向两种类型</li><li>线性渐变支持水平、垂直、对角线方向及自定义角度</li><li>调整透明度和旋转角度</li><li>选择水印位置（居中、四角）</li><li>支持平铺水印模式，可设置间距</li></ul>',
                 helpPreviewTitle: '预览与下载',
                 helpPreviewContent: '<ul><li>实时预览水印效果</li><li>使用导航按钮或键盘箭头键切换图片</li><li>查看缩略图快速切换</li><li>支持显示原始尺寸并拖拽平移</li><li>下载单张或批量下载所有图片</li></ul>',
                 helpFeaturesTitle: '其他特性',
                 helpFeaturesContent: '<ul><li>多语言支持（中文/英文）</li><li>深色/浅色主题切换</li><li>设置自动保存</li><li>响应式设计，适配各种屏幕</li><li>所有处理在浏览器本地完成，保护隐私</li></ul>',
                 helpAuthorTitle: '作者信息',
-                helpAuthorInfo: '<a href="https://github.com/jiangcongtao" target="_blank" rel="noopener noreferrer">Nick Jiang</a> &lt;<a href="mailto:congtao.jiang@outlook.com">congtao.jiang@outlook.com</a>&gt;'
+                helpAuthorInfo: '<a href="https://github.com/jiangcongtao" target="_blank" rel="noopener noreferrer">Nick Jiang</a> &lt;<a href="mailto:congtao.jiang@outlook.com">congtao.jiang@outlook.com</a>&gt;',
+                presetSelect: '预设',
+                presetNone: '-- 选择预设 --',
+                presetLoad: '加载',
+                presetSave: '保存',
+                presetRename: '重命名',
+                presetDelete: '删除',
+                presetName: '预设名称',
+                presetNamePlaceholder: '请输入预设名称',
+                presetNameRequired: '预设名称不能为空',
+                presetNameExists: '预设名称已存在',
+                presetNameTooLong: '预设名称不能超过50个字符',
+                presetSaved: '预设已保存',
+                presetLoaded: '预设已加载',
+                presetRenamed: '预设已重命名',
+                presetDeleted: '预设已删除',
+                presetDeleteConfirm: '确定要删除预设 "{name}" 吗？',
+                presetBuiltin: '（内置）',
+                presetCannotDeleteBuiltin: '无法删除内置预设',
+                presetCannotRenameBuiltin: '无法重命名内置预设',
+                presetMaxReached: '最多只能保存50个自定义预设'
             },
             en: {
                 appTitle: 'Image Watermark',
@@ -2011,13 +2154,33 @@
                 helpUploadTitle: 'Image Upload',
                 helpUploadContent: '<ul><li>Click upload area to select image files</li><li>Drag and drop image files to upload area</li><li>Support uploading multiple images at once</li><li>Supported formats: JPG, PNG, WebP, GIF</li></ul>',
                 helpWatermarkTitle: 'Watermark Settings',
-                helpWatermarkContent: '<ul><li>Customize watermark text content</li><li>Select font, size and color</li><li>Support both solid color and gradient modes</li><li>Gradient supports linear and radial types</li><li>Linear gradient supports horizontal, vertical, diagonal directions and custom angle</li><li>Adjust opacity and rotation angle</li><li>Choose watermark position (center, corners)</li><li>Support tile watermark mode with spacing control</li></ul>',
+                helpWatermarkContent: '<ul><li>Preset Management: Save, load, rename and delete watermark setting presets</li><li>Built-in Presets: 3 default presets provided (Classic Watermark, Center Copyright, Tiled Watermark)</li><li>Custom Presets: Up to 50 custom presets can be saved</li><li>Customize watermark text content</li><li>Select font, size and color</li><li>Support both solid color and gradient modes</li><li>Gradient supports linear and radial types</li><li>Linear gradient supports horizontal, vertical, diagonal directions and custom angle</li><li>Adjust opacity and rotation angle</li><li>Choose watermark position (center, corners)</li><li>Support tile watermark mode with spacing control</li></ul>',
                 helpPreviewTitle: 'Preview & Download',
                 helpPreviewContent: '<ul><li>Real-time preview of watermark effect</li><li>Use navigation buttons or arrow keys to switch images</li><li>View thumbnails for quick switching</li><li>Support showing original size with drag to pan</li><li>Download single or batch download all images</li></ul>',
                 helpFeaturesTitle: 'Other Features',
                 helpFeaturesContent: '<ul><li>Multi-language support (Chinese/English)</li><li>Dark/Light theme toggle</li><li>Auto-save settings</li><li>Responsive design for all screen sizes</li><li>All processing done locally in browser for privacy</li></ul>',
                 helpAuthorTitle: 'Author',
-                helpAuthorInfo: '<a href="https://github.com/jiangcongtao" target="_blank" rel="noopener noreferrer">Nick Jiang</a> &lt;<a href="mailto:congtao.jiang@outlook.com">congtao.jiang@outlook.com</a>&gt;'
+                helpAuthorInfo: '<a href="https://github.com/jiangcongtao" target="_blank" rel="noopener noreferrer">Nick Jiang</a> &lt;<a href="mailto:congtao.jiang@outlook.com">congtao.jiang@outlook.com</a>&gt;',
+                presetSelect: 'Preset',
+                presetNone: '-- Select Preset --',
+                presetLoad: 'Load',
+                presetSave: 'Save',
+                presetRename: 'Rename',
+                presetDelete: 'Delete',
+                presetName: 'Preset Name',
+                presetNamePlaceholder: 'Enter preset name',
+                presetNameRequired: 'Preset name cannot be empty',
+                presetNameExists: 'Preset name already exists',
+                presetNameTooLong: 'Preset name cannot exceed 50 characters',
+                presetSaved: 'Preset saved',
+                presetLoaded: 'Preset loaded',
+                presetRenamed: 'Preset renamed',
+                presetDeleted: 'Preset deleted',
+                presetDeleteConfirm: 'Are you sure you want to delete preset "{name}"?',
+                presetBuiltin: ' (Built-in)',
+                presetCannotDeleteBuiltin: 'Cannot delete built-in preset',
+                presetCannotRenameBuiltin: 'Cannot rename built-in preset',
+                presetMaxReached: 'Maximum of 50 custom presets allowed'
             }
         };
 
@@ -2081,6 +2244,19 @@
             document.getElementById('btn-clear').textContent = t.clearAll;
             document.getElementById('btn-previous').textContent = t.previous;
             document.getElementById('btn-next').textContent = t.next;
+            // Update preset UI labels
+            const presetSelectLabel = document.getElementById('label-preset-select');
+            const presetNoneOption = document.getElementById('preset-none');
+            const presetLoadBtn = document.getElementById('btn-preset-load');
+            const presetSaveBtn = document.getElementById('btn-preset-save');
+            const presetRenameBtn = document.getElementById('btn-preset-rename');
+            const presetDeleteBtn = document.getElementById('btn-preset-delete');
+            if (presetSelectLabel) presetSelectLabel.textContent = t.presetSelect;
+            if (presetNoneOption) presetNoneOption.textContent = t.presetNone;
+            if (presetLoadBtn) presetLoadBtn.textContent = t.presetLoad;
+            if (presetSaveBtn) presetSaveBtn.textContent = t.presetSave;
+            if (presetRenameBtn) presetRenameBtn.textContent = t.presetRename;
+            if (presetDeleteBtn) presetDeleteBtn.textContent = t.presetDelete;
             // Update preview placeholder text
             const previewPlaceholderText = document.getElementById('preview-placeholder-text');
             if (previewPlaceholderText) {
@@ -2313,6 +2489,476 @@
         // Load settings on page load
         loadSettings();
 
+        // Preset Management System
+        const PRESETS_KEY = 'watermark-presets';
+        const PRESETS_VERSION = 1;
+        const MAX_CUSTOM_PRESETS = 50;
+
+        // Get current settings (reuse logic from saveSettings)
+        function getCurrentSettings() {
+            const colorMode = document.querySelector('input[name="color-mode"]:checked')?.value || 'solid';
+            return {
+                text: document.getElementById('text').value,
+                font: document.getElementById('font').value,
+                fontsize: document.getElementById('fontsize').value,
+                color: document.getElementById('color').value,
+                opacity: document.getElementById('opacity').value,
+                rotation: document.getElementById('rotation').value,
+                position: document.getElementById('position').value,
+                tile: document.getElementById('tile').checked,
+                spacing: document.getElementById('spacing').value,
+                fullsize: document.getElementById('fullsize').checked,
+                colorMode: colorMode,
+                gradientType: document.getElementById('gradient-type')?.value || 'linear',
+                gradientStartColor: document.getElementById('gradient-start-color')?.value || '#ffffff',
+                gradientEndColor: document.getElementById('gradient-end-color')?.value || '#000000',
+                gradientDirection: document.getElementById('gradient-direction-group')?.querySelector('.direction-btn.active')?.dataset.direction || 'horizontal',
+                gradientAngle: parseInt(document.getElementById('gradient-angle')?.value || '0')
+            };
+        }
+
+        // Create preset object
+        function createPreset(name, settings, isBuiltin = false) {
+            return {
+                id: isBuiltin ? `builtin-${name.toLowerCase().replace(/\s+/g, '-')}` : `preset-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
+                name: name,
+                isBuiltin: isBuiltin,
+                settings: settings
+            };
+        }
+
+        // Get default built-in presets
+        function getDefaultPresets() {
+            return [
+                createPreset('Classic Watermark', {
+                    text: '© My Watermark',
+                    font: 'Verdana',
+                    fontsize: '60',
+                    color: '#ffffff',
+                    opacity: '80',
+                    rotation: '0',
+                    position: 'bottom-right',
+                    tile: false,
+                    spacing: '300',
+                    fullsize: false,
+                    colorMode: 'solid',
+                    gradientType: 'linear',
+                    gradientStartColor: '#ffffff',
+                    gradientEndColor: '#000000',
+                    gradientDirection: 'horizontal',
+                    gradientAngle: 0
+                }, true),
+                createPreset('Center Copyright', {
+                    text: '© Copyright',
+                    font: 'Georgia',
+                    fontsize: '80',
+                    color: '#ffffff',
+                    opacity: '70',
+                    rotation: '0',
+                    position: 'center',
+                    tile: false,
+                    spacing: '300',
+                    fullsize: false,
+                    colorMode: 'gradient',
+                    gradientType: 'linear',
+                    gradientStartColor: '#ffffff',
+                    gradientEndColor: '#000000',
+                    gradientDirection: 'horizontal',
+                    gradientAngle: 0
+                }, true),
+                createPreset('Tiled Watermark', {
+                    text: 'WATERMARK',
+                    font: 'Arial',
+                    fontsize: '40',
+                    color: '#ffffff',
+                    opacity: '50',
+                    rotation: '-45',
+                    position: 'center',
+                    tile: true,
+                    spacing: '300',
+                    fullsize: false,
+                    colorMode: 'solid',
+                    gradientType: 'linear',
+                    gradientStartColor: '#ffffff',
+                    gradientEndColor: '#000000',
+                    gradientDirection: 'horizontal',
+                    gradientAngle: 0
+                }, true)
+            ];
+        }
+
+        // Load presets from localStorage
+        function loadPresets() {
+            try {
+                const saved = localStorage.getItem(PRESETS_KEY);
+                if (!saved) {
+                    return { presets: getDefaultPresets(), version: PRESETS_VERSION };
+                }
+                const data = JSON.parse(saved);
+                // Migrate if version mismatch
+                if (data.version !== PRESETS_VERSION) {
+                    return { presets: getDefaultPresets(), version: PRESETS_VERSION };
+                }
+                // Ensure built-in presets exist
+                const defaultPresets = getDefaultPresets();
+                const existingBuiltinIds = new Set(data.presets.filter(p => p.isBuiltin).map(p => p.id));
+                const missingBuiltins = defaultPresets.filter(p => !existingBuiltinIds.has(p.id));
+                if (missingBuiltins.length > 0) {
+                    data.presets = [...missingBuiltins, ...data.presets];
+                }
+                return data;
+            } catch (e) {
+                console.warn('Failed to load presets:', e);
+                return { presets: getDefaultPresets(), version: PRESETS_VERSION };
+            }
+        }
+
+        // Save presets to localStorage
+        function savePresets(data) {
+            try {
+                localStorage.setItem(PRESETS_KEY, JSON.stringify(data));
+                return true;
+            } catch (e) {
+                console.error('Failed to save presets:', e);
+                return false;
+            }
+        }
+
+        // Initialize presets system
+        function initPresets() {
+            const data = loadPresets();
+            savePresets(data);
+            return data;
+        }
+
+        // Get preset by ID
+        function getPresetById(id) {
+            const data = loadPresets();
+            return data.presets.find(p => p.id === id);
+        }
+
+        // Add preset
+        function addPreset(preset) {
+            const data = loadPresets();
+            const customPresets = data.presets.filter(p => !p.isBuiltin);
+            if (customPresets.length >= MAX_CUSTOM_PRESETS) {
+                return { success: false, error: 'presetMaxReached' };
+            }
+            // Check for duplicate names
+            if (data.presets.some(p => p.name === preset.name && !p.isBuiltin)) {
+                return { success: false, error: 'presetNameExists' };
+            }
+            data.presets.push(preset);
+            if (savePresets(data)) {
+                return { success: true };
+            }
+            return { success: false, error: 'saveFailed' };
+        }
+
+        // Update preset
+        function updatePreset(id, updates) {
+            const data = loadPresets();
+            const preset = data.presets.find(p => p.id === id);
+            if (!preset) {
+                return { success: false, error: 'notFound' };
+            }
+            if (preset.isBuiltin && updates.name && updates.name !== preset.name) {
+                return { success: false, error: 'presetCannotRenameBuiltin' };
+            }
+            // Check for duplicate names (excluding current preset)
+            if (updates.name && data.presets.some(p => p.name === updates.name && p.id !== id && !p.isBuiltin)) {
+                return { success: false, error: 'presetNameExists' };
+            }
+            Object.assign(preset, updates);
+            if (savePresets(data)) {
+                return { success: true };
+            }
+            return { success: false, error: 'saveFailed' };
+        }
+
+        // Delete preset
+        function deletePreset(id) {
+            const data = loadPresets();
+            const preset = data.presets.find(p => p.id === id);
+            if (!preset) {
+                return { success: false, error: 'notFound' };
+            }
+            if (preset.isBuiltin) {
+                return { success: false, error: 'presetCannotDeleteBuiltin' };
+            }
+            data.presets = data.presets.filter(p => p.id !== id);
+            if (savePresets(data)) {
+                return { success: true };
+            }
+            return { success: false, error: 'saveFailed' };
+        }
+
+        // Preset UI Interaction Functions
+        function populatePresetSelect() {
+            const select = document.getElementById('preset-select');
+            if (!select) return;  // Null check for DOM element
+            
+            const lang = getPreferredLanguage();
+            const t = translations[lang];
+            if (!t) return;  // Null check for translations
+            
+            const data = loadPresets();
+            if (!data || !data.presets) return;  // Null check for data
+            
+            // Clear existing options except the first one
+            while (select.options.length > 1) {
+                select.remove(1);
+            }
+            
+            // Add presets
+            data.presets.forEach(preset => {
+                const option = document.createElement('option');
+                option.value = preset.id;
+                option.textContent = preset.name + (preset.isBuiltin ? (t.presetBuiltin || '') : '');
+                select.appendChild(option);
+            });
+            
+            // Update button states
+            updatePresetButtonStates();
+        }
+
+        function updatePresetButtonStates() {
+            const select = document.getElementById('preset-select');
+            const renameBtn = document.getElementById('preset-rename-btn');
+            const deleteBtn = document.getElementById('preset-delete-btn');
+            
+            // Null checks for DOM elements
+            if (!select || !renameBtn || !deleteBtn) return;
+            
+            const selectedId = select.value;
+            
+            if (!selectedId) {
+                renameBtn.disabled = true;
+                deleteBtn.disabled = true;
+                return;
+            }
+            
+            const preset = getPresetById(selectedId);
+            if (preset) {
+                renameBtn.disabled = preset.isBuiltin;
+                deleteBtn.disabled = preset.isBuiltin;
+            } else {
+                renameBtn.disabled = true;
+                deleteBtn.disabled = true;
+            }
+        }
+
+        function loadPresetToUI(preset) {
+            const settings = preset.settings;
+            
+            // Load basic settings
+            if (settings.text !== undefined) document.getElementById('text').value = settings.text;
+            if (settings.font !== undefined) document.getElementById('font').value = settings.font;
+            if (settings.fontsize !== undefined) {
+                document.getElementById('fontsize').value = settings.fontsize;
+                document.getElementById('fontsize-value').textContent = settings.fontsize + 'px';
+            }
+            if (settings.color !== undefined) {
+                document.getElementById('color').value = settings.color;
+                document.getElementById('color-value').textContent = settings.color;
+            }
+            if (settings.opacity !== undefined) {
+                document.getElementById('opacity').value = settings.opacity;
+                document.getElementById('opacity-value').textContent = settings.opacity + '%';
+            }
+            if (settings.rotation !== undefined) {
+                document.getElementById('rotation').value = settings.rotation;
+                document.getElementById('rotation-value').textContent = settings.rotation + '°';
+            }
+            if (settings.position !== undefined) document.getElementById('position').value = settings.position;
+            if (settings.tile !== undefined) {
+                document.getElementById('tile').checked = settings.tile;
+                document.getElementById('spacing-group').style.display = settings.tile ? 'block' : 'none';
+            }
+            if (settings.spacing !== undefined) {
+                document.getElementById('spacing').value = settings.spacing;
+                document.getElementById('spacing-value').textContent = settings.spacing + 'px';
+            }
+            if (settings.fullsize !== undefined) {
+                document.getElementById('fullsize').checked = settings.fullsize;
+                if (settings.fullsize) {
+                    document.getElementById('preview-container').classList.add('fullsize-mode');
+                } else {
+                    document.getElementById('preview-container').classList.remove('fullsize-mode');
+                }
+            }
+            
+            // Load gradient settings
+            const colorMode = settings.colorMode || 'solid';
+            const colorModeRadio = document.getElementById(`color-mode-${colorMode}`);
+            if (colorModeRadio) {
+                colorModeRadio.checked = true;
+                updateColorModeUI();
+            }
+            
+            if (settings.gradientType !== undefined && document.getElementById('gradient-type')) {
+                document.getElementById('gradient-type').value = settings.gradientType;
+            }
+            if (settings.gradientStartColor !== undefined && document.getElementById('gradient-start-color')) {
+                document.getElementById('gradient-start-color').value = settings.gradientStartColor;
+                document.getElementById('gradient-start-color-value').textContent = settings.gradientStartColor;
+            }
+            if (settings.gradientEndColor !== undefined && document.getElementById('gradient-end-color')) {
+                document.getElementById('gradient-end-color').value = settings.gradientEndColor;
+                document.getElementById('gradient-end-color-value').textContent = settings.gradientEndColor;
+            }
+            if (settings.gradientDirection !== undefined) {
+                const directionBtn = document.querySelector(`.direction-btn[data-direction="${settings.gradientDirection}"]`);
+                if (directionBtn) {
+                    document.querySelectorAll('.direction-btn').forEach(btn => btn.classList.remove('active'));
+                    directionBtn.classList.add('active');
+                    updateGradientDirectionUI();
+                }
+            }
+            if (settings.gradientAngle !== undefined && document.getElementById('gradient-angle')) {
+                document.getElementById('gradient-angle').value = settings.gradientAngle;
+                document.getElementById('gradient-angle-value').textContent = settings.gradientAngle + '°';
+            }
+            
+            updateGradientPreview();
+            saveSettings();
+            applyWatermark();
+        }
+
+        function onPresetSelectChange() {
+            updatePresetButtonStates();
+        }
+
+        function onLoadPreset() {
+            const select = document.getElementById('preset-select');
+            const selectedId = select.value;
+            if (!selectedId) return;
+            
+            const preset = getPresetById(selectedId);
+            if (preset) {
+                loadPresetToUI(preset);
+                const lang = getPreferredLanguage();
+                const t = translations[lang];
+                // Show feedback (optional - could use a toast notification)
+                console.log(t.presetLoaded);
+            }
+        }
+
+        function onSavePreset() {
+            const lang = getPreferredLanguage();
+            const t = translations[lang];
+            const name = prompt(t.presetName + ':', '');
+            
+            if (!name || name.trim() === '') {
+                alert(t.presetNameRequired);
+                return;
+            }
+            
+            if (name.length > 50) {
+                alert(t.presetNameTooLong);
+                return;
+            }
+            
+            const settings = getCurrentSettings();
+            const preset = createPreset(name.trim(), settings, false);
+            const result = addPreset(preset);
+            
+            if (result.success) {
+                populatePresetSelect();
+                document.getElementById('preset-select').value = preset.id;
+                updatePresetButtonStates();
+                console.log(t.presetSaved);
+            } else {
+                if (result.error === 'presetNameExists') {
+                    alert(t.presetNameExists);
+                } else if (result.error === 'presetMaxReached') {
+                    alert(t.presetMaxReached);
+                } else {
+                    alert('Failed to save preset');
+                }
+            }
+        }
+
+        function onRenamePreset() {
+            const select = document.getElementById('preset-select');
+            const selectedId = select.value;
+            if (!selectedId) return;
+            
+            const preset = getPresetById(selectedId);
+            if (!preset || preset.isBuiltin) {
+                const lang = getPreferredLanguage();
+                const t = translations[lang];
+                alert(t.presetCannotRenameBuiltin);
+                return;
+            }
+            
+            const lang = getPreferredLanguage();
+            const t = translations[lang];
+            const newName = prompt(t.presetName + ':', preset.name);
+            
+            if (!newName || newName.trim() === '') {
+                alert(t.presetNameRequired);
+                return;
+            }
+            
+            if (newName.length > 50) {
+                alert(t.presetNameTooLong);
+                return;
+            }
+            
+            const result = updatePreset(selectedId, { name: newName.trim() });
+            
+            if (result.success) {
+                populatePresetSelect();
+                document.getElementById('preset-select').value = selectedId;
+                updatePresetButtonStates();
+                console.log(t.presetRenamed);
+            } else {
+                if (result.error === 'presetNameExists') {
+                    alert(t.presetNameExists);
+                } else if (result.error === 'presetCannotRenameBuiltin') {
+                    alert(t.presetCannotRenameBuiltin);
+                } else {
+                    alert('Failed to rename preset');
+                }
+            }
+        }
+
+        function onDeletePreset() {
+            const select = document.getElementById('preset-select');
+            const selectedId = select.value;
+            if (!selectedId) return;
+            
+            const preset = getPresetById(selectedId);
+            if (!preset || preset.isBuiltin) {
+                const lang = getPreferredLanguage();
+                const t = translations[lang];
+                alert(t.presetCannotDeleteBuiltin);
+                return;
+            }
+            
+            const lang = getPreferredLanguage();
+            const t = translations[lang];
+            const confirmed = confirm(formatText(t.presetDeleteConfirm, { name: preset.name }));
+            
+            if (!confirmed) return;
+            
+            const result = deletePreset(selectedId);
+            
+            if (result.success) {
+                populatePresetSelect();
+                document.getElementById('preset-select').value = '';
+                updatePresetButtonStates();
+                console.log(t.presetDeleted);
+            } else {
+                if (result.error === 'presetCannotDeleteBuiltin') {
+                    alert(t.presetCannotDeleteBuiltin);
+                } else {
+                    alert('Failed to delete preset');
+                }
+            }
+        }
+
         // Color value display
         const colorInput = document.getElementById('color');
         const colorValue = document.getElementById('color-value');
@@ -2525,6 +3171,24 @@
             }
             saveSettings();
         });
+
+        // Preset Management Event Listeners
+        const presetSelect = document.getElementById('preset-select');
+        const presetLoadBtn = document.getElementById('preset-load-btn');
+        const presetSaveBtn = document.getElementById('preset-save-btn');
+        const presetRenameBtn = document.getElementById('preset-rename-btn');
+        const presetDeleteBtn = document.getElementById('preset-delete-btn');
+
+        // Initialize presets system
+        initPresets();
+        populatePresetSelect();
+
+        // Bind preset management events
+        presetSelect.addEventListener('change', onPresetSelectChange);
+        presetLoadBtn.addEventListener('click', onLoadPreset);
+        presetSaveBtn.addEventListener('click', onSavePreset);
+        presetRenameBtn.addEventListener('click', onRenamePreset);
+        presetDeleteBtn.addEventListener('click', onDeletePreset);
 
         // Pan functionality for fullsize mode
         let isPanning = false;
