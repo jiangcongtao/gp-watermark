@@ -732,6 +732,135 @@
             color: var(--text-primary);
         }
 
+        /* Color Mode Toggle (Radio buttons) */
+        .color-mode-toggle {
+            display: flex;
+            gap: var(--space-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .radio-wrapper {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            cursor: pointer;
+            user-select: none;
+            flex: 1;
+        }
+
+        .radio-wrapper input[type="radio"] {
+            display: none;
+        }
+
+        .radio-custom {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+            background: var(--bg-tertiary);
+            position: relative;
+        }
+
+        .radio-wrapper:hover .radio-custom {
+            border-color: var(--accent);
+        }
+
+        .radio-wrapper input[type="radio"]:checked + .radio-custom {
+            border-color: var(--accent);
+        }
+
+        .radio-custom::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            opacity: 0;
+            transform: scale(0);
+            transition: all var(--transition-fast);
+        }
+
+        .radio-wrapper input[type="radio"]:checked + .radio-custom::after {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .radio-label {
+            font-size: 0.875rem;
+            color: var(--text-primary);
+        }
+
+        /* Color Mode Groups */
+        .color-mode-group {
+            animation: fadeIn var(--transition-normal) ease-out;
+        }
+
+        /* Gradient Direction Presets */
+        .gradient-direction-presets {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: var(--space-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .direction-btn {
+            background: var(--bg-tertiary);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-fast);
+            color: var(--text-secondary);
+            min-height: 44px;
+        }
+
+        .direction-btn:hover {
+            background: var(--border);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+        }
+
+        .direction-btn.active {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+
+        .direction-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Gradient Preview */
+        #gradient-preview {
+            transition: background var(--transition-normal);
+        }
+
+        /* Responsive adjustments for gradient controls */
+        @media (max-width: 768px) {
+            .color-mode-toggle {
+                flex-direction: column;
+                gap: var(--space-sm);
+            }
+
+            .gradient-direction-presets {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .direction-btn {
+                min-height: 40px;
+            }
+        }
+
         /* Indent for nested controls */
         .indent {
             margin-left: var(--space-xl);
@@ -1449,10 +1578,107 @@
                 </div>
 
                 <div class="control-group">
-                    <label for="color" id="label-color">Text Color</label>
-                    <div class="color-input-wrapper">
-                        <input type="color" id="color" value="#ffffff">
-                        <span class="color-value" id="color-value">#ffffff</span>
+                    <label id="label-color">Text Color</label>
+                    
+                    <!-- Color Mode Toggle -->
+                    <div class="color-mode-toggle">
+                        <label class="radio-wrapper">
+                            <input type="radio" name="color-mode" id="color-mode-solid" value="solid" checked>
+                            <span class="radio-custom"></span>
+                            <span class="radio-label" id="label-color-mode-solid">Solid Color</span>
+                        </label>
+                        <label class="radio-wrapper">
+                            <input type="radio" name="color-mode" id="color-mode-gradient" value="gradient">
+                            <span class="radio-custom"></span>
+                            <span class="radio-label" id="label-color-mode-gradient">Gradient</span>
+                        </label>
+                    </div>
+
+                    <!-- Solid Color Mode -->
+                    <div id="solid-color-group" class="color-mode-group">
+                        <div class="color-input-wrapper">
+                            <input type="color" id="color" value="#ffffff">
+                            <span class="color-value" id="color-value">#ffffff</span>
+                        </div>
+                    </div>
+
+                    <!-- Gradient Mode -->
+                    <div id="gradient-color-group" class="color-mode-group" style="display:none;">
+                        <!-- Gradient Type -->
+                        <div style="margin-bottom: var(--space-md);">
+                            <label for="gradient-type" id="label-gradient-type" style="display: block; margin-bottom: var(--space-sm);">Gradient Type</label>
+                            <select id="gradient-type">
+                                <option value="linear" id="gradient-type-linear">Linear Gradient</option>
+                                <option value="radial" id="gradient-type-radial">Radial Gradient</option>
+                            </select>
+                        </div>
+
+                        <!-- Gradient Colors -->
+                        <div style="margin-bottom: var(--space-md);">
+                            <label id="label-gradient-start-color" style="display: block; margin-bottom: var(--space-sm);">Start Color</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" id="gradient-start-color" value="#ffffff">
+                                <span class="color-value" id="gradient-start-color-value">#ffffff</span>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom: var(--space-md);">
+                            <label id="label-gradient-end-color" style="display: block; margin-bottom: var(--space-sm);">End Color</label>
+                            <div class="color-input-wrapper">
+                                <input type="color" id="gradient-end-color" value="#000000">
+                                <span class="color-value" id="gradient-end-color-value">#000000</span>
+                            </div>
+                        </div>
+
+                        <!-- Gradient Direction (Linear only) -->
+                        <div id="gradient-direction-group" style="margin-bottom: var(--space-md);">
+                            <label id="label-gradient-direction" style="display: block; margin-bottom: var(--space-sm);">Direction</label>
+                            
+                            <!-- Preset Directions -->
+                            <div class="gradient-direction-presets">
+                                <button type="button" class="direction-btn" data-direction="horizontal" id="direction-horizontal" title="Horizontal">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="3" y1="12" x2="21" y2="12"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="direction-btn" data-direction="vertical" id="direction-vertical" title="Vertical">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="3" x2="12" y2="21"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="direction-btn" data-direction="diagonal-tl-br" id="direction-diagonal-tl-br" title="Top Left to Bottom Right">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="3" y1="3" x2="21" y2="21"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="direction-btn" data-direction="diagonal-tr-bl" id="direction-diagonal-tr-bl" title="Top Right to Bottom Left">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="21" y1="3" x2="3" y2="21"/>
+                                    </svg>
+                                </button>
+                                <button type="button" class="direction-btn" data-direction="custom" id="direction-custom" title="Custom Angle">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="12" y1="12" x2="16" y2="12"/>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <!-- Custom Angle Slider -->
+                            <div id="gradient-angle-group" style="display:none; margin-top: var(--space-md);">
+                                <div class="range-label">
+                                    <span>0°</span>
+                                    <span class="range-value" id="gradient-angle-value">0°</span>
+                                </div>
+                                <input type="range" id="gradient-angle" min="0" max="360" value="0">
+                            </div>
+                        </div>
+
+                        <!-- Gradient Preview -->
+                        <div style="margin-top: var(--space-md);">
+                            <label style="display: block; margin-bottom: var(--space-sm);">Preview</label>
+                            <div id="gradient-preview" style="width: 100%; height: 40px; border-radius: var(--radius-md); border: 1px solid var(--border); background: linear-gradient(to right, #ffffff, #000000);"></div>
+                        </div>
                     </div>
                 </div>
 
@@ -1696,6 +1922,15 @@
                 fontFamily: '字体',
                 fontSize: '字体大小',
                 textColor: '文字颜色',
+                colorModeSolid: '单一颜色',
+                colorModeGradient: '渐变色',
+                gradientType: '渐变类型',
+                gradientTypeLinear: '线性渐变',
+                gradientTypeRadial: '径向渐变',
+                gradientStartColor: '起始颜色',
+                gradientEndColor: '结束颜色',
+                gradientDirection: '渐变方向',
+                gradientAngle: '渐变角度',
                 opacity: '透明度',
                 rotation: '旋转角度',
                 position: '位置',
@@ -1722,7 +1957,7 @@
                 helpUploadTitle: '图片上传',
                 helpUploadContent: '<ul><li>点击上传区域选择图片文件</li><li>支持拖拽图片文件到上传区域</li><li>支持同时上传多张图片</li><li>支持格式：JPG、PNG、WebP、GIF</li></ul>',
                 helpWatermarkTitle: '水印设置',
-                helpWatermarkContent: '<ul><li>自定义水印文本内容</li><li>选择字体、大小和颜色</li><li>调整透明度和旋转角度</li><li>选择水印位置（居中、四角）</li><li>支持平铺水印模式，可设置间距</li></ul>',
+                helpWatermarkContent: '<ul><li>自定义水印文本内容</li><li>选择字体、大小和颜色</li><li>支持单一颜色和渐变色两种模式</li><li>渐变色支持线性和径向两种类型</li><li>线性渐变支持水平、垂直、对角线方向及自定义角度</li><li>调整透明度和旋转角度</li><li>选择水印位置（居中、四角）</li><li>支持平铺水印模式，可设置间距</li></ul>',
                 helpPreviewTitle: '预览与下载',
                 helpPreviewContent: '<ul><li>实时预览水印效果</li><li>使用导航按钮或键盘箭头键切换图片</li><li>查看缩略图快速切换</li><li>支持显示原始尺寸并拖拽平移</li><li>下载单张或批量下载所有图片</li></ul>',
                 helpFeaturesTitle: '其他特性',
@@ -1741,6 +1976,15 @@
                 fontFamily: 'Font Family',
                 fontSize: 'Font Size',
                 textColor: 'Text Color',
+                colorModeSolid: 'Solid Color',
+                colorModeGradient: 'Gradient',
+                gradientType: 'Gradient Type',
+                gradientTypeLinear: 'Linear Gradient',
+                gradientTypeRadial: 'Radial Gradient',
+                gradientStartColor: 'Start Color',
+                gradientEndColor: 'End Color',
+                gradientDirection: 'Direction',
+                gradientAngle: 'Angle',
                 opacity: 'Opacity',
                 rotation: 'Rotation',
                 position: 'Position',
@@ -1767,7 +2011,7 @@
                 helpUploadTitle: 'Image Upload',
                 helpUploadContent: '<ul><li>Click upload area to select image files</li><li>Drag and drop image files to upload area</li><li>Support uploading multiple images at once</li><li>Supported formats: JPG, PNG, WebP, GIF</li></ul>',
                 helpWatermarkTitle: 'Watermark Settings',
-                helpWatermarkContent: '<ul><li>Customize watermark text content</li><li>Select font, size and color</li><li>Adjust opacity and rotation angle</li><li>Choose watermark position (center, corners)</li><li>Support tile watermark mode with spacing control</li></ul>',
+                helpWatermarkContent: '<ul><li>Customize watermark text content</li><li>Select font, size and color</li><li>Support both solid color and gradient modes</li><li>Gradient supports linear and radial types</li><li>Linear gradient supports horizontal, vertical, diagonal directions and custom angle</li><li>Adjust opacity and rotation angle</li><li>Choose watermark position (center, corners)</li><li>Support tile watermark mode with spacing control</li></ul>',
                 helpPreviewTitle: 'Preview & Download',
                 helpPreviewContent: '<ul><li>Real-time preview of watermark effect</li><li>Use navigation buttons or arrow keys to switch images</li><li>View thumbnails for quick switching</li><li>Support showing original size with drag to pan</li><li>Download single or batch download all images</li></ul>',
                 helpFeaturesTitle: 'Other Features',
@@ -1805,6 +2049,22 @@
             document.getElementById('label-font').textContent = t.fontFamily;
             document.getElementById('label-fontsize').textContent = t.fontSize;
             document.getElementById('label-color').textContent = t.textColor;
+            const colorModeSolidLabel = document.getElementById('label-color-mode-solid');
+            const colorModeGradientLabel = document.getElementById('label-color-mode-gradient');
+            if (colorModeSolidLabel) colorModeSolidLabel.textContent = t.colorModeSolid;
+            if (colorModeGradientLabel) colorModeGradientLabel.textContent = t.colorModeGradient;
+            const gradientTypeLabel = document.getElementById('label-gradient-type');
+            if (gradientTypeLabel) gradientTypeLabel.textContent = t.gradientType;
+            const gradientTypeLinearOption = document.getElementById('gradient-type-linear');
+            if (gradientTypeLinearOption) gradientTypeLinearOption.textContent = t.gradientTypeLinear;
+            const gradientTypeRadialOption = document.getElementById('gradient-type-radial');
+            if (gradientTypeRadialOption) gradientTypeRadialOption.textContent = t.gradientTypeRadial;
+            const gradientStartColorLabel = document.getElementById('label-gradient-start-color');
+            if (gradientStartColorLabel) gradientStartColorLabel.textContent = t.gradientStartColor;
+            const gradientEndColorLabel = document.getElementById('label-gradient-end-color');
+            if (gradientEndColorLabel) gradientEndColorLabel.textContent = t.gradientEndColor;
+            const gradientDirectionLabel = document.getElementById('label-gradient-direction');
+            if (gradientDirectionLabel) gradientDirectionLabel.textContent = t.gradientDirection;
             document.getElementById('label-opacity').textContent = t.opacity;
             document.getElementById('label-rotation').textContent = t.rotation;
             document.getElementById('label-position').textContent = t.position;
@@ -1947,6 +2207,7 @@
         const SETTINGS_KEY = 'watermark-settings';
         
         function saveSettings() {
+            const colorMode = document.querySelector('input[name="color-mode"]:checked')?.value || 'solid';
             const settings = {
                 text: document.getElementById('text').value,
                 font: document.getElementById('font').value,
@@ -1957,7 +2218,13 @@
                 position: document.getElementById('position').value,
                 tile: document.getElementById('tile').checked,
                 spacing: document.getElementById('spacing').value,
-                fullsize: document.getElementById('fullsize').checked
+                fullsize: document.getElementById('fullsize').checked,
+                colorMode: colorMode,
+                gradientType: document.getElementById('gradient-type')?.value || 'linear',
+                gradientStartColor: document.getElementById('gradient-start-color')?.value || '#ffffff',
+                gradientEndColor: document.getElementById('gradient-end-color')?.value || '#000000',
+                gradientDirection: document.getElementById('gradient-direction-group')?.querySelector('.direction-btn.active')?.dataset.direction || 'horizontal',
+                gradientAngle: parseInt(document.getElementById('gradient-angle')?.value || '0')
             };
             localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
         }
@@ -2004,6 +2271,40 @@
                         document.getElementById('preview-container').classList.add('fullsize-mode');
                     }
                 }
+                
+                // Load gradient settings
+                const colorMode = settings.colorMode || 'solid';
+                const colorModeRadio = document.getElementById(`color-mode-${colorMode}`);
+                if (colorModeRadio) {
+                    colorModeRadio.checked = true;
+                    updateColorModeUI();
+                }
+                
+                if (settings.gradientType !== undefined && document.getElementById('gradient-type')) {
+                    document.getElementById('gradient-type').value = settings.gradientType;
+                }
+                if (settings.gradientStartColor !== undefined && document.getElementById('gradient-start-color')) {
+                    document.getElementById('gradient-start-color').value = settings.gradientStartColor;
+                    document.getElementById('gradient-start-color-value').textContent = settings.gradientStartColor;
+                }
+                if (settings.gradientEndColor !== undefined && document.getElementById('gradient-end-color')) {
+                    document.getElementById('gradient-end-color').value = settings.gradientEndColor;
+                    document.getElementById('gradient-end-color-value').textContent = settings.gradientEndColor;
+                }
+                if (settings.gradientDirection !== undefined) {
+                    const directionBtn = document.querySelector(`.direction-btn[data-direction="${settings.gradientDirection}"]`);
+                    if (directionBtn) {
+                        document.querySelectorAll('.direction-btn').forEach(btn => btn.classList.remove('active'));
+                        directionBtn.classList.add('active');
+                        updateGradientDirectionUI();
+                    }
+                }
+                if (settings.gradientAngle !== undefined && document.getElementById('gradient-angle')) {
+                    document.getElementById('gradient-angle').value = settings.gradientAngle;
+                    document.getElementById('gradient-angle-value').textContent = settings.gradientAngle + '°';
+                }
+                
+                updateGradientPreview();
             } catch (e) {
                 console.warn('Failed to load settings:', e);
             }
@@ -2017,8 +2318,158 @@
         const colorValue = document.getElementById('color-value');
         colorInput.addEventListener('input', () => {
             colorValue.textContent = colorInput.value;
-            // saveSettings() is called in the 'Other controls' section
+            saveSettings();
+            applyWatermark();
         });
+
+        // Color mode toggle and UI updates
+        function updateColorModeUI() {
+            const colorMode = document.querySelector('input[name="color-mode"]:checked').value;
+            const solidGroup = document.getElementById('solid-color-group');
+            const gradientGroup = document.getElementById('gradient-color-group');
+            
+            if (colorMode === 'solid') {
+                solidGroup.style.display = 'block';
+                gradientGroup.style.display = 'none';
+            } else {
+                solidGroup.style.display = 'none';
+                gradientGroup.style.display = 'block';
+                updateGradientTypeUI();
+            }
+            updateGradientPreview();
+        }
+
+        function updateGradientTypeUI() {
+            const gradientType = document.getElementById('gradient-type').value;
+            const directionGroup = document.getElementById('gradient-direction-group');
+            if (gradientType === 'linear') {
+                directionGroup.style.display = 'block';
+            } else {
+                directionGroup.style.display = 'none';
+            }
+            updateGradientPreview();
+        }
+
+        function updateGradientDirectionUI() {
+            const direction = document.getElementById('gradient-direction-group').querySelector('.direction-btn.active')?.dataset.direction || 'horizontal';
+            const angleGroup = document.getElementById('gradient-angle-group');
+            if (direction === 'custom') {
+                angleGroup.style.display = 'block';
+            } else {
+                angleGroup.style.display = 'none';
+            }
+            updateGradientPreview();
+        }
+
+        function updateGradientPreview() {
+            const preview = document.getElementById('gradient-preview');
+            if (!preview) return;
+            
+            const colorMode = document.querySelector('input[name="color-mode"]:checked')?.value;
+            if (colorMode !== 'gradient') return;
+            
+            const gradientType = document.getElementById('gradient-type').value;
+            const startColor = document.getElementById('gradient-start-color').value;
+            const endColor = document.getElementById('gradient-end-color').value;
+            const direction = document.getElementById('gradient-direction-group').querySelector('.direction-btn.active')?.dataset.direction || 'horizontal';
+            const angle = parseInt(document.getElementById('gradient-angle').value);
+            
+            let gradientCSS = '';
+            if (gradientType === 'radial') {
+                gradientCSS = `radial-gradient(circle, ${startColor}, ${endColor})`;
+            } else {
+                let directionCSS = '';
+                switch (direction) {
+                    case 'horizontal':
+                        directionCSS = 'to right';
+                        break;
+                    case 'vertical':
+                        directionCSS = 'to bottom';
+                        break;
+                    case 'diagonal-tl-br':
+                        directionCSS = 'to bottom right';
+                        break;
+                    case 'diagonal-tr-bl':
+                        directionCSS = 'to bottom left';
+                        break;
+                    case 'custom':
+                        directionCSS = `${angle}deg`;
+                        break;
+                    default:
+                        directionCSS = 'to right';
+                }
+                gradientCSS = `linear-gradient(${directionCSS}, ${startColor}, ${endColor})`;
+            }
+            preview.style.background = gradientCSS;
+        }
+
+        // Color mode radio buttons
+        document.querySelectorAll('input[name="color-mode"]').forEach(radio => {
+            radio.addEventListener('change', () => {
+                updateColorModeUI();
+                saveSettings();
+                applyWatermark();
+            });
+        });
+
+        // Gradient type selector
+        const gradientTypeSelect = document.getElementById('gradient-type');
+        if (gradientTypeSelect) {
+            gradientTypeSelect.addEventListener('change', () => {
+                updateGradientTypeUI();
+                saveSettings();
+                applyWatermark();
+            });
+        }
+
+        // Gradient color inputs
+        const gradientStartColor = document.getElementById('gradient-start-color');
+        const gradientStartColorValue = document.getElementById('gradient-start-color-value');
+        if (gradientStartColor) {
+            gradientStartColor.addEventListener('input', () => {
+                gradientStartColorValue.textContent = gradientStartColor.value;
+                updateGradientPreview();
+                saveSettings();
+                applyWatermark();
+            });
+        }
+
+        const gradientEndColor = document.getElementById('gradient-end-color');
+        const gradientEndColorValue = document.getElementById('gradient-end-color-value');
+        if (gradientEndColor) {
+            gradientEndColor.addEventListener('input', () => {
+                gradientEndColorValue.textContent = gradientEndColor.value;
+                updateGradientPreview();
+                saveSettings();
+                applyWatermark();
+            });
+        }
+
+        // Gradient direction buttons
+        document.querySelectorAll('.direction-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.direction-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                updateGradientDirectionUI();
+                saveSettings();
+                applyWatermark();
+            });
+        });
+
+        // Gradient angle slider
+        const gradientAngle = document.getElementById('gradient-angle');
+        const gradientAngleValue = document.getElementById('gradient-angle-value');
+        if (gradientAngle) {
+            gradientAngle.addEventListener('input', () => {
+                gradientAngleValue.textContent = gradientAngle.value + '°';
+                updateGradientPreview();
+                saveSettings();
+                applyWatermark();
+            });
+        }
+
+        // Initialize UI state
+        updateColorModeUI();
 
         // Original functionality preserved below
         const fileInput = document.getElementById('file-input');
@@ -2233,6 +2684,75 @@
             applyWatermark();
         });
 
+        // Gradient creation helper function
+        function createGradient(ctx, x, y, width, height, gradientConfig) {
+            const { type, startColor, endColor, direction, angle } = gradientConfig;
+            
+            if (type === 'radial') {
+                // Radial gradient: center to edge
+                const centerX = x + width / 2;
+                const centerY = y + height / 2;
+                const radius = Math.max(width, height) / 2;
+                const gradient = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, radius);
+                gradient.addColorStop(0, startColor);
+                gradient.addColorStop(1, endColor);
+                return gradient;
+            } else {
+                // Linear gradient
+                let x0, y0, x1, y1;
+                
+                if (direction === 'custom') {
+                    // Custom angle: convert degrees to radians
+                    const rad = (angle * Math.PI) / 180;
+                    const centerX = x + width / 2;
+                    const centerY = y + height / 2;
+                    const length = Math.sqrt(width * width + height * height) / 2;
+                    x0 = centerX - Math.cos(rad) * length;
+                    y0 = centerY - Math.sin(rad) * length;
+                    x1 = centerX + Math.cos(rad) * length;
+                    y1 = centerY + Math.sin(rad) * length;
+                } else {
+                    // Preset directions
+                    switch (direction) {
+                        case 'horizontal':
+                            x0 = x;
+                            y0 = y + height / 2;
+                            x1 = x + width;
+                            y1 = y + height / 2;
+                            break;
+                        case 'vertical':
+                            x0 = x + width / 2;
+                            y0 = y;
+                            x1 = x + width / 2;
+                            y1 = y + height;
+                            break;
+                        case 'diagonal-tl-br':
+                            x0 = x;
+                            y0 = y;
+                            x1 = x + width;
+                            y1 = y + height;
+                            break;
+                        case 'diagonal-tr-bl':
+                            x0 = x + width;
+                            y0 = y;
+                            x1 = x;
+                            y1 = y + height;
+                            break;
+                        default:
+                            x0 = x;
+                            y0 = y + height / 2;
+                            x1 = x + width;
+                            y1 = y + height / 2;
+                    }
+                }
+                
+                const gradient = ctx.createLinearGradient(x0, y0, x1, y1);
+                gradient.addColorStop(0, startColor);
+                gradient.addColorStop(1, endColor);
+                return gradient;
+            }
+        }
+
         // Other controls
         ['text', 'font', 'color', 'position'].forEach(id => {
             const el = document.getElementById(id);
@@ -2260,7 +2780,6 @@
             const text = document.getElementById('text').value.trim() || 'Watermark';
             const fontFamily = document.getElementById('font').value;
             const fontSize = parseInt(document.getElementById('fontsize').value);
-            const color = document.getElementById('color').value;
             const opacity = document.getElementById('opacity').value / 100;
             const rotationDeg = parseInt(document.getElementById('rotation').value);
             const rotation = rotationDeg * Math.PI / 180;
@@ -2268,59 +2787,113 @@
             const tile = tileCheckbox.checked;
             const spacing = parseInt(document.getElementById('spacing').value);
 
+            // Get color mode
+            const colorMode = document.querySelector('input[name="color-mode"]:checked').value;
+            const isGradient = colorMode === 'gradient';
+
             ctx.font = `${fontSize}px "${fontFamily}"`;
-            ctx.fillStyle = color;
             ctx.globalAlpha = opacity;
             ctx.textBaseline = 'middle';
             ctx.textAlign = 'center';
 
+            // Measure text for gradient bounds
+            const textMetrics = ctx.measureText(text);
+            const textWidth = textMetrics.width;
+            const textHeight = fontSize;
+
             const padding = 40;
+
+            // Helper function to draw text with gradient or solid color
+            const drawTextAt = (x, y, textAlign = 'center') => {
+                ctx.save();
+                
+                // First, perform coordinate transformation
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                
+                // Now we're in the rotated coordinate system, text center is at (0, 0)
+                ctx.textAlign = textAlign;
+                
+                if (isGradient) {
+                    // Get gradient configuration
+                    const gradientType = document.getElementById('gradient-type').value;
+                    const startColor = document.getElementById('gradient-start-color').value;
+                    const endColor = document.getElementById('gradient-end-color').value;
+                    const direction = document.getElementById('gradient-direction-group').querySelector('.direction-btn.active')?.dataset.direction || 'horizontal';
+                    const angle = parseInt(document.getElementById('gradient-angle').value);
+
+                    // Calculate text bounds in the rotated coordinate system (relative to 0,0)
+                    let textX, textY, textW, textH;
+                    if (textAlign === 'center') {
+                        textX = -textWidth / 2;
+                        textY = -textHeight / 2;
+                    } else if (textAlign === 'left') {
+                        textX = 0;
+                        textY = -textHeight / 2;
+                    } else { // right
+                        textX = -textWidth;
+                        textY = -textHeight / 2;
+                    }
+                    textW = textWidth;
+                    textH = textHeight;
+
+                    // Create gradient in the rotated coordinate system
+                    const gradientConfig = {
+                        type: gradientType,
+                        startColor: startColor,
+                        endColor: endColor,
+                        direction: direction,
+                        angle: angle
+                    };
+                    const gradient = createGradient(ctx, textX, textY, textW, textH, gradientConfig);
+                    ctx.fillStyle = gradient;
+                } else {
+                    // Solid color
+                    const color = document.getElementById('color').value;
+                    ctx.fillStyle = color;
+                }
+
+                // Draw text (already in rotated coordinate system)
+                ctx.fillText(text, 0, 0);
+                ctx.restore();
+            };
 
             if (tile) {
                 // Use fixed spacing controlled by user
                 for (let y = spacing / 2; y < canvas.height; y += spacing) {
                     for (let x = spacing / 2; x < canvas.width; x += spacing) {
-                        ctx.save();
-                        ctx.translate(x, y);
-                        ctx.rotate(rotation);
-                        ctx.fillText(text, 0, 0);
-                        ctx.restore();
+                        drawTextAt(x, y);
                     }
                 }
             } else {
-                let x, y;
+                let x, y, textAlign = 'center';
                 switch (position) {
                     case 'center':
                         x = canvas.width / 2;
                         y = canvas.height / 2;
                         break;
                     case 'top-left':
-                        ctx.textAlign = 'left';
+                        textAlign = 'left';
                         x = padding;
                         y = padding + fontSize / 2;
                         break;
                     case 'top-right':
-                        ctx.textAlign = 'right';
+                        textAlign = 'right';
                         x = canvas.width - padding;
                         y = padding + fontSize / 2;
                         break;
                     case 'bottom-left':
-                        ctx.textAlign = 'left';
+                        textAlign = 'left';
                         x = padding;
                         y = canvas.height - padding;
                         break;
                     case 'bottom-right':
-                        ctx.textAlign = 'right';
+                        textAlign = 'right';
                         x = canvas.width - padding;
                         y = canvas.height - padding;
                         break;
                 }
-
-                ctx.save();
-                ctx.translate(x, y);
-                ctx.rotate(rotation);
-                ctx.fillText(text, 0, 0);
-                ctx.restore();
+                drawTextAt(x, y, textAlign);
             }
 
             previewImg.style.display = 'none';
@@ -2403,7 +2976,6 @@
             const text = document.getElementById('text').value.trim() || 'Watermark';
             const fontFamily = document.getElementById('font').value;
             const fontSize = parseInt(document.getElementById('fontsize').value);
-            const color = document.getElementById('color').value;
             const opacity = document.getElementById('opacity').value / 100;
             const rotationDeg = parseInt(document.getElementById('rotation').value);
             const rotation = rotationDeg * Math.PI / 180;
@@ -2411,6 +2983,10 @@
             const tile = tileCheckbox.checked;
             const spacing = parseInt(document.getElementById('spacing').value);
             const padding = 40;
+
+            // Get color mode
+            const colorMode = document.querySelector('input[name="color-mode"]:checked').value;
+            const isGradient = colorMode === 'gradient';
 
             for (let i = 0; i < images.length; i++) {
                 const item = images[i];
@@ -2421,54 +2997,105 @@
 
                 ctx.drawImage(item.img, 0, 0);
                 ctx.font = `${fontSize}px "${fontFamily}"`;
-                ctx.fillStyle = color;
                 ctx.globalAlpha = opacity;
                 ctx.textBaseline = 'middle';
                 ctx.textAlign = 'center';
 
+                // Measure text for gradient bounds
+                const textMetrics = ctx.measureText(text);
+                const textWidth = textMetrics.width;
+                const textHeight = fontSize;
+
+                // Helper function to draw text with gradient or solid color
+                const drawTextAt = (x, y, textAlign = 'center') => {
+                    ctx.save();
+                    
+                    // First, perform coordinate transformation
+                    ctx.translate(x, y);
+                    ctx.rotate(rotation);
+                    
+                    // Now we're in the rotated coordinate system, text center is at (0, 0)
+                    ctx.textAlign = textAlign;
+                    
+                    if (isGradient) {
+                        // Get gradient configuration
+                        const gradientType = document.getElementById('gradient-type').value;
+                        const startColor = document.getElementById('gradient-start-color').value;
+                        const endColor = document.getElementById('gradient-end-color').value;
+                        const direction = document.getElementById('gradient-direction-group').querySelector('.direction-btn.active')?.dataset.direction || 'horizontal';
+                        const angle = parseInt(document.getElementById('gradient-angle').value);
+
+                        // Calculate text bounds in the rotated coordinate system (relative to 0,0)
+                        let textX, textY, textW, textH;
+                        if (textAlign === 'center') {
+                            textX = -textWidth / 2;
+                            textY = -textHeight / 2;
+                        } else if (textAlign === 'left') {
+                            textX = 0;
+                            textY = -textHeight / 2;
+                        } else { // right
+                            textX = -textWidth;
+                            textY = -textHeight / 2;
+                        }
+                        textW = textWidth;
+                        textH = textHeight;
+
+                        // Create gradient in the rotated coordinate system
+                        const gradientConfig = {
+                            type: gradientType,
+                            startColor: startColor,
+                            endColor: endColor,
+                            direction: direction,
+                            angle: angle
+                        };
+                        const gradient = createGradient(ctx, textX, textY, textW, textH, gradientConfig);
+                        ctx.fillStyle = gradient;
+                    } else {
+                        // Solid color
+                        const color = document.getElementById('color').value;
+                        ctx.fillStyle = color;
+                    }
+
+                    // Draw text (already in rotated coordinate system)
+                    ctx.fillText(text, 0, 0);
+                    ctx.restore();
+                };
+
                 if (tile) {
                     for (let y = spacing / 2; y < tempCanvas.height; y += spacing) {
                         for (let x = spacing / 2; x < tempCanvas.width; x += spacing) {
-                            ctx.save();
-                            ctx.translate(x, y);
-                            ctx.rotate(rotation);
-                            ctx.fillText(text, 0, 0);
-                            ctx.restore();
+                            drawTextAt(x, y);
                         }
                     }
                 } else {
-                    let x, y;
+                    let x, y, textAlign = 'center';
                     switch (position) {
                         case 'center':
                             x = tempCanvas.width / 2;
                             y = tempCanvas.height / 2;
                             break;
                         case 'top-left':
-                            ctx.textAlign = 'left';
+                            textAlign = 'left';
                             x = padding;
                             y = padding + fontSize / 2;
                             break;
                         case 'top-right':
-                            ctx.textAlign = 'right';
+                            textAlign = 'right';
                             x = tempCanvas.width - padding;
                             y = padding + fontSize / 2;
                             break;
                         case 'bottom-left':
-                            ctx.textAlign = 'left';
+                            textAlign = 'left';
                             x = padding;
                             y = tempCanvas.height - padding;
                             break;
                         case 'bottom-right':
-                            ctx.textAlign = 'right';
+                            textAlign = 'right';
                             x = tempCanvas.width - padding;
                             y = tempCanvas.height - padding;
                             break;
                     }
-                    ctx.save();
-                    ctx.translate(x, y);
-                    ctx.rotate(rotation);
-                    ctx.fillText(text, 0, 0);
-                    ctx.restore();
+                    drawTextAt(x, y, textAlign);
                 }
 
                 const mimeType = item.type || 'image/png';
