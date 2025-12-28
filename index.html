@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="zh" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Image Watermark Tool</title>
+    <title id="page-title">Image Watermark</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
@@ -163,6 +163,33 @@
         
         [data-theme="dark"] .theme-toggle .sun-icon { display: block; }
         [data-theme="dark"] .theme-toggle .moon-icon { display: none; }
+
+        /* Language Toggle */
+        .lang-toggle {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-sm) var(--space-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: all var(--transition-fast);
+            min-width: 44px;
+        }
+
+        .lang-toggle:hover {
+            background: var(--border);
+            border-color: var(--border-hover);
+            transform: translateY(-1px);
+        }
+
+        .lang-label {
+            font-weight: 600;
+        }
 
         /* Main Layout */
         .main {
@@ -1149,18 +1176,23 @@
                         <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
                     </svg>
                 </div>
-                <h1>Image Watermark Tool</h1>
+                <h1 id="app-title">Image Watermark</h1>
             </div>
-            <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="5"/>
-                    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
-                </svg>
-                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                </svg>
-                <span class="theme-label">Theme</span>
-            </button>
+            <div style="display: flex; gap: var(--space-sm); align-items: center;">
+                <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language">
+                    <span class="lang-label" id="lang-label">中</span>
+                </button>
+                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+                    <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"/>
+                        <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <span class="theme-label" id="theme-label">Theme</span>
+                </button>
+            </div>
         </header>
         <div class="main">
             <div class="controls">
@@ -1170,20 +1202,20 @@
                         <polyline points="17 8 12 3 7 8"/>
                         <line x1="12" y1="3" x2="12" y2="15"/>
                     </svg>
-                    <p>Click to upload or drag & drop</p>
-                    <p class="upload-hint">Supports JPG, PNG, WebP, GIF</p>
+                    <p id="upload-text">Click to upload or drag & drop</p>
+                    <p class="upload-hint" id="upload-hint">Supports JPG, PNG, WebP, GIF</p>
                     <input type="file" id="file-input" multiple accept=".jpg,.jpeg,.png,.webp,.gif,image/jpeg,image/png,image/webp,image/gif" style="display:none;">
                 </div>
 
-                <p class="section-title">Watermark Settings</p>
+                <p class="section-title" id="section-title">Watermark Settings</p>
 
                 <div class="control-group">
-                    <label for="text">Watermark Text</label>
-                    <input type="text" id="text" value="© My Watermark" placeholder="Enter watermark text...">
+                    <label for="text" id="label-text">Watermark Text</label>
+                    <input type="text" id="text" value="© My Watermark" placeholder="">
                 </div>
 
                 <div class="control-group">
-                    <label for="font">Font Family</label>
+                    <label for="font" id="label-font">Font Family</label>
                     <select id="font">
                         <option value="Arial">Arial</option>
                         <option value="Courier New">Courier New</option>
@@ -1195,7 +1227,7 @@
                 </div>
 
                 <div class="control-group">
-                    <label for="fontsize">Font Size</label>
+                    <label for="fontsize" id="label-fontsize">Font Size</label>
                     <div class="range-label">
                         <span>20px</span>
                         <span class="range-value" id="fontsize-value">60px</span>
@@ -1204,7 +1236,7 @@
                 </div>
 
                 <div class="control-group">
-                    <label for="color">Text Color</label>
+                    <label for="color" id="label-color">Text Color</label>
                     <div class="color-input-wrapper">
                         <input type="color" id="color" value="#ffffff">
                         <span class="color-value" id="color-value">#ffffff</span>
@@ -1212,7 +1244,7 @@
                 </div>
 
                 <div class="control-group">
-                    <label for="opacity">Opacity</label>
+                    <label for="opacity" id="label-opacity">Opacity</label>
                     <div class="range-label">
                         <span>0%</span>
                         <span class="range-value" id="opacity-value">80%</span>
@@ -1221,7 +1253,7 @@
                 </div>
 
                 <div class="control-group">
-                    <label for="rotation">Rotation</label>
+                    <label for="rotation" id="label-rotation">Rotation</label>
                     <div class="range-label">
                         <span>-180°</span>
                         <span class="range-value" id="rotation-value">0°</span>
@@ -1230,13 +1262,13 @@
                 </div>
 
                 <div class="control-group">
-                    <label for="position">Position</label>
+                    <label for="position" id="label-position">Position</label>
                     <select id="position">
-                        <option value="center">Center</option>
-                        <option value="top-left">Top Left</option>
-                        <option value="top-right">Top Right</option>
-                        <option value="bottom-left">Bottom Left</option>
-                        <option value="bottom-right" selected>Bottom Right</option>
+                        <option value="center" id="position-center">Center</option>
+                        <option value="top-left" id="position-top-left">Top Left</option>
+                        <option value="top-right" id="position-top-right">Top Right</option>
+                        <option value="bottom-left" id="position-bottom-left">Bottom Left</option>
+                        <option value="bottom-right" id="position-bottom-right" selected>Bottom Right</option>
                     </select>
                 </div>
 
@@ -1248,13 +1280,13 @@
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
                         </span>
-                        <span class="checkbox-label">Tile watermark across image</span>
+                        <span class="checkbox-label" id="label-tile">Tile watermark across image</span>
                     </label>
                 </div>
 
                 <div class="control-group" id="spacing-group" style="display:none;">
                     <div class="indent">
-                        <label for="spacing">Tile Spacing</label>
+                        <label for="spacing" id="label-spacing">Tile Spacing</label>
                         <div class="range-label">
                             <span>100px</span>
                             <span class="range-value" id="spacing-value">300px</span>
@@ -1271,7 +1303,7 @@
                                 <polyline points="20 6 9 17 4 12"/>
                             </svg>
                         </span>
-                        <span class="checkbox-label">Show original size (drag to pan)</span>
+                        <span class="checkbox-label" id="label-fullsize">Show original size (drag to pan)</span>
                     </label>
                 </div>
 
@@ -1281,7 +1313,7 @@
                         <polyline points="7 10 12 15 17 10"/>
                         <line x1="12" y1="15" x2="12" y2="3"/>
                     </svg>
-                    Download Current Image
+                    <span id="btn-download-current">Download Current Image</span>
                 </button>
                 
                 <button class="btn btn-success download-all-btn" id="download-all-btn" disabled>
@@ -1290,7 +1322,7 @@
                         <polyline points="7 10 12 15 17 10"/>
                         <line x1="12" y1="15" x2="12" y2="3"/>
                     </svg>
-                    Download All Images
+                    <span id="btn-download-all">Download All Images</span>
                 </button>
 
                 <button class="btn btn-danger clear-btn" id="clear-btn" disabled>
@@ -1301,7 +1333,7 @@
                         <line x1="10" y1="11" x2="10" y2="17"/>
                         <line x1="14" y1="11" x2="14" y2="17"/>
                     </svg>
-                    Clear All Images
+                    <span id="btn-clear">Clear All Images</span>
                 </button>
             </div>
 
@@ -1312,15 +1344,15 @@
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m15 18-6-6 6-6"/>
                             </svg>
-                            Previous
+                            <span id="btn-previous">Previous</span>
                         </button>
                         <button class="btn btn-secondary nav-btn" id="next-btn" disabled>
-                            Next
+                            <span id="btn-next">Next</span>
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <path d="m9 18 6-6-6-6"/>
                             </svg>
                         </button>
-                        <div class="image-counter">No images loaded</div>
+                        <div class="image-counter" id="image-counter">No images loaded</div>
                     </div>
                     <div class="thumbnail-strip" id="thumbnail-strip"></div>
                 </div>
@@ -1331,7 +1363,7 @@
                             <circle cx="8.5" cy="8.5" r="1.5"/>
                             <polyline points="21 15 16 10 5 21"/>
                         </svg>
-                        <p>Upload images to preview</p>
+                        <p id="preview-placeholder-text">Upload images to preview</p>
                     </div>
                     <img id="preview-img" alt="Preview" style="display:none;">
                     <canvas id="preview-canvas" style="display:none;"></canvas>
@@ -1341,6 +1373,171 @@
     </div>
 
     <script>
+        // Language System
+        const LANG_KEY = 'language';
+        const translations = {
+            zh: {
+                appTitle: '图片水印',
+                theme: '主题',
+                uploadText: '点击上传或拖拽文件',
+                uploadHint: '支持 JPG、PNG、WebP、GIF',
+                sectionTitle: '水印设置',
+                watermarkText: '水印文本',
+                watermarkTextPlaceholder: '请输入水印文本...',
+                fontFamily: '字体',
+                fontSize: '字体大小',
+                textColor: '文字颜色',
+                opacity: '透明度',
+                rotation: '旋转角度',
+                position: '位置',
+                positionCenter: '居中',
+                positionTopLeft: '左上',
+                positionTopRight: '右上',
+                positionBottomLeft: '左下',
+                positionBottomRight: '右下',
+                tileWatermark: '平铺水印',
+                tileSpacing: '平铺间距',
+                showOriginalSize: '显示原始尺寸（拖拽平移）',
+                downloadCurrent: '下载当前图片',
+                downloadAll: '下载所有图片',
+                clearAll: '清空所有图片',
+                previous: '上一张',
+                next: '下一张',
+                noImagesLoaded: '未加载图片',
+                imageCounter: '第 {current} 张，共 {total} 张',
+                imagesLoaded: '{count} 张图片已加载',
+                processing: '处理中...',
+                previewPlaceholder: '上传图片以预览',
+                langLabel: '中'
+            },
+            en: {
+                appTitle: 'Image Watermark',
+                theme: 'Theme',
+                uploadText: 'Click to upload or drag & drop',
+                uploadHint: 'Supports JPG, PNG, WebP, GIF',
+                sectionTitle: 'Watermark Settings',
+                watermarkText: 'Watermark Text',
+                watermarkTextPlaceholder: 'Enter watermark text...',
+                fontFamily: 'Font Family',
+                fontSize: 'Font Size',
+                textColor: 'Text Color',
+                opacity: 'Opacity',
+                rotation: 'Rotation',
+                position: 'Position',
+                positionCenter: 'Center',
+                positionTopLeft: 'Top Left',
+                positionTopRight: 'Top Right',
+                positionBottomLeft: 'Bottom Left',
+                positionBottomRight: 'Bottom Right',
+                tileWatermark: 'Tile watermark across image',
+                tileSpacing: 'Tile Spacing',
+                showOriginalSize: 'Show original size (drag to pan)',
+                downloadCurrent: 'Download Current Image',
+                downloadAll: 'Download All Images',
+                clearAll: 'Clear All Images',
+                previous: 'Previous',
+                next: 'Next',
+                noImagesLoaded: 'No images loaded',
+                imageCounter: 'Image {current} of {total}',
+                imagesLoaded: '{count} image{plural} loaded',
+                processing: 'Processing...',
+                previewPlaceholder: 'Upload images to preview',
+                langLabel: 'EN'
+            }
+        };
+
+        // Image state (defined early for language system)
+        let images = [];
+        let currentIndex = 0;
+
+        function getPreferredLanguage() {
+            const saved = localStorage.getItem(LANG_KEY);
+            if (saved) return saved;
+            return 'zh'; // Default to Chinese
+        }
+
+        function setLanguage(lang) {
+            localStorage.setItem(LANG_KEY, lang);
+            const t = translations[lang];
+            if (!t) return;
+
+            // Update all text elements
+            document.getElementById('app-title').textContent = t.appTitle;
+            document.getElementById('page-title').textContent = t.appTitle;
+            document.getElementById('theme-label').textContent = t.theme;
+            document.getElementById('lang-label').textContent = t.langLabel;
+            document.getElementById('upload-text').textContent = t.uploadText;
+            document.getElementById('upload-hint').textContent = t.uploadHint;
+            document.getElementById('section-title').textContent = t.sectionTitle;
+            document.getElementById('label-text').textContent = t.watermarkText;
+            document.getElementById('text').placeholder = t.watermarkTextPlaceholder;
+            document.getElementById('label-font').textContent = t.fontFamily;
+            document.getElementById('label-fontsize').textContent = t.fontSize;
+            document.getElementById('label-color').textContent = t.textColor;
+            document.getElementById('label-opacity').textContent = t.opacity;
+            document.getElementById('label-rotation').textContent = t.rotation;
+            document.getElementById('label-position').textContent = t.position;
+            document.getElementById('position-center').textContent = t.positionCenter;
+            document.getElementById('position-top-left').textContent = t.positionTopLeft;
+            document.getElementById('position-top-right').textContent = t.positionTopRight;
+            document.getElementById('position-bottom-left').textContent = t.positionBottomLeft;
+            document.getElementById('position-bottom-right').textContent = t.positionBottomRight;
+            document.getElementById('label-tile').textContent = t.tileWatermark;
+            document.getElementById('label-spacing').textContent = t.tileSpacing;
+            document.getElementById('label-fullsize').textContent = t.showOriginalSize;
+            document.getElementById('btn-download-current').textContent = t.downloadCurrent;
+            document.getElementById('btn-download-all').textContent = t.downloadAll;
+            document.getElementById('btn-clear').textContent = t.clearAll;
+            document.getElementById('btn-previous').textContent = t.previous;
+            document.getElementById('btn-next').textContent = t.next;
+            // Update preview placeholder text
+            const previewPlaceholderText = document.getElementById('preview-placeholder-text');
+            if (previewPlaceholderText) {
+                previewPlaceholderText.textContent = t.previewPlaceholder;
+            }
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+
+            // Update counter if images are loaded
+            if (images.length > 0) {
+                updateImageCounter();
+            } else {
+                document.getElementById('image-counter').textContent = t.noImagesLoaded;
+            }
+        }
+
+        function formatText(template, params) {
+            return template.replace(/\{(\w+)\}/g, (match, key) => {
+                return params[key] !== undefined ? params[key] : match;
+            });
+        }
+
+        function updateImageCounter() {
+            const lang = getPreferredLanguage();
+            const t = translations[lang];
+            if (images.length === 0) {
+                document.getElementById('image-counter').textContent = t.noImagesLoaded;
+            } else {
+                document.getElementById('image-counter').textContent = formatText(t.imageCounter, {
+                    current: currentIndex + 1,
+                    total: images.length
+                });
+            }
+        }
+
+        // Initialize language
+        const currentLang = getPreferredLanguage();
+        setLanguage(currentLang);
+
+        // Language toggle button
+        const langToggle = document.getElementById('lang-toggle');
+        langToggle.addEventListener('click', () => {
+            const current = localStorage.getItem(LANG_KEY) || 'zh';
+            const newLang = current === 'zh' ? 'en' : 'zh';
+            setLanguage(newLang);
+        });
+
         // Theme Toggle
         const themeToggle = document.getElementById('theme-toggle');
         const html = document.documentElement;
@@ -1487,9 +1684,6 @@
             return false;
         }
 
-        let images = [];
-        let currentIndex = 0;
-
         // Show/hide spacing control based on tile checkbox
         tileCheckbox.addEventListener('change', () => {
             spacingGroup.style.display = tileCheckbox.checked ? 'block' : 'none';
@@ -1589,7 +1783,10 @@
                 }
             }
             if (validCount > 0) {
-                counter.textContent = `${validCount} image${validCount > 1 ? 's' : ''} loaded`;
+                const lang = getPreferredLanguage();
+                const t = translations[lang];
+                const plural = validCount > 1 ? (lang === 'en' ? 's' : '') : '';
+                counter.textContent = formatText(t.imagesLoaded, { count: validCount, plural });
             }
         }
 
@@ -1604,7 +1801,9 @@
                 prevBtn.disabled = true;
                 nextBtn.disabled = true;
                 clearBtn.disabled = true;
-                counter.textContent = 'No images loaded';
+                const lang = getPreferredLanguage();
+                const t = translations[lang];
+                counter.textContent = t.noImagesLoaded;
                 thumbnailStrip.innerHTML = '';
                 return;
             }
@@ -1619,7 +1818,7 @@
             downloadAllBtn.disabled = images.length === 0;
             prevBtn.disabled = currentIndex === 0;
             nextBtn.disabled = currentIndex === images.length - 1;
-            counter.textContent = `Image ${currentIndex + 1} of ${images.length}`;
+            updateImageCounter();
             updateThumbnails();
         }
 
@@ -1818,11 +2017,13 @@
             if (images.length === 0) return;
             
             downloadAllBtn.disabled = true;
+            const lang = getPreferredLanguage();
+            const t = translations[lang];
             downloadAllBtn.innerHTML = `
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation: spin 1s linear infinite;">
                     <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
                 </svg>
-                Processing...
+                ${t.processing}
             `;
             
             const text = document.getElementById('text').value.trim() || 'Watermark';
@@ -1921,13 +2122,15 @@
             }
             
             downloadAllBtn.disabled = false;
+            const lang2 = getPreferredLanguage();
+            const t2 = translations[lang2];
             downloadAllBtn.innerHTML = `
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                     <polyline points="7 10 12 15 17 10"/>
                     <line x1="12" y1="15" x2="12" y2="3"/>
                 </svg>
-                Download All Images
+                ${t2.downloadAll}
             `;
         });
 
